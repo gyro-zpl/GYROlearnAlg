@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="100%" height="auto">
+  <defs>
+    <marker id="axisArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="pShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Panel 1 (Top Full Width): Timeline of p_ref vs p_old vs p_new -->
+  <g filter="url(#pShadow)">
+    <rect x="28" y="22" width="1064" height="156" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="560" y="48" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#0F172A">
+    时间轴解惑：为什么公式里同时存在 p_ref 和 p_old 两个“旧概率”？
+  </text>
+
+  <!-- Main Timeline Line -->
+  <line x1="80" y1="108" x2="1030" y2="108" stroke="#475569" stroke-width="2.5" marker-end="url(#axisArr)"/>
+
+  <!-- Node 1: Step 0 (p_ref) -->
+  <circle cx="130" cy="108" r="9" fill="#6366F1" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="64" y="64" width="136" height="28" rx="6" fill="#EEF2FF" stroke="#818CF8"/>
+  <text x="132" y="83" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#4338CA">p_ref (第 0 步大本营)</text>
+  <text x="132" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">初始 SFT 模型，全程冻结</text>
+  <text x="132" y="152" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#6366F1" font-weight="600">用于算 KL 散度防忘本</text>
+
+  <!-- Dotted ellipsis -->
+  <text x="310" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748B">…… 爬山训练 5000 步 ……</text>
+
+  <!-- Node 2: Step 5000 Rollout (p_old) -->
+  <circle cx="470" cy="108" r="9" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="392" y="64" width="158" height="28" rx="6" fill="#FFFBEB" stroke="#FBBF24"/>
+  <text x="471" y="83" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#B45309">p_old (第 5000 步脚印)</text>
+  <text x="471" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">采样 8 条回答当下的快照</text>
+  <text x="471" y="152" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#D97706" font-weight="600">用于算 r = p_new / p_old</text>
+
+  <!-- Micro steps 5000.1 - 5000.4 (p_new) -->
+  <circle cx="620" cy="108" r="6" fill="#10B981"/>
+  <circle cx="690" cy="108" r="6" fill="#10B981"/>
+  <circle cx="760" cy="108" r="8" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="598" y="64" width="196" height="28" rx="6" fill="#ECFDF5" stroke="#34D399"/>
+  <text x="696" y="83" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#065F46">p_new (5000.1 ~ 5000.4 步)</text>
+  <text x="696" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">复用这批回答连调 K 小步的活模型</text>
+  <text x="696" y="152" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#059669" font-weight="600">单轮涨跌被 Clip 卡在 ±20%</text>
+
+  <!-- Node 4: Step 5001 (New p_old) -->
+  <circle cx="935" cy="108" r="9" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="854" y="64" width="164" height="28" rx="6" fill="#FFFBEB" stroke="#FBBF24"/>
+  <text x="936" y="83" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#B45309">第 5001 步新 p_old</text>
+  <text x="936" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">换下一道新题重新采样，</text>
+  <text x="936" y="152" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">刚才的 p_new 晋升为新 p_old</text>
+
+  <!-- Panel 2 (Bottom Left): Clip Brake Curves (Loss perspective!) -->
+  <g filter="url(#pShadow)">
+    <rect x="28" y="198" width="522" height="338" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="289" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">
+    安全栓 ①：Clip 单步限额断电开关（Loss 视角：越低越好）
+  </text>
+  <text x="289" y="246" text-anchor="middle" font-family="monospace" font-size="12" fill="#475569">
+    Loss_policy = -min(r·A, clip(r, 0.8, 1.2)·A)
+  </text>
+
+  <!-- Subchart 2A: A > 0 -->
+  <rect x="46" y="262" width="232" height="206" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="162" y="282" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#059669">答对时 (A = +1.5 &gt; 0)</text>
+  <!-- Axes -->
+  <line x1="72" y1="432" x2="258" y2="432" stroke="#64748B" stroke-width="1.5" marker-end="url(#axisArr)"/>
+  <line x1="72" y1="442" x2="72" y2="298" stroke="#64748B" stroke-width="1.5" marker-end="url(#axisArr)"/>
+  <text x="255" y="450" font-family="monospace" font-size="11" fill="#475569">r</text>
+  <text x="78" y="308" font-family="monospace" font-size="11" fill="#475569">Loss</text>
+  <!-- r=1.0 and r=1.2 dashed guides -->
+  <line x1="142" y1="310" x2="142" y2="432" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+  <text x="142" y="448" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#64748B">1.0</text>
+  <line x1="190" y1="310" x2="190" y2="432" stroke="#10B981" stroke-dasharray="4 3"/>
+  <text x="190" y="448" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#059669">1.2</text>
+  <!-- Loss curve for A>0: goes down as r increases, then flat after r=1.2! -->
+  <polyline points="84,330 142,368 190,400 248,400" fill="none" stroke="#059669" stroke-width="3"/>
+  <circle cx="190" cy="400" r="4.5" fill="#059669"/>
+  <text x="128" y="346" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#059669" font-weight="600">推高 r 使 Loss 下降↘</text>
+  <text x="218" y="391" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#DC2626" font-weight="700">梯度=0 封顶!</text>
+
+  <!-- Subchart 2B: A < 0 -->
+  <rect x="298" y="262" width="234" height="206" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="415" y="282" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#DC2626">答错时 (A = -0.6 &lt; 0)</text>
+  <!-- Axes -->
+  <line x1="324" y1="432" x2="512" y2="432" stroke="#64748B" stroke-width="1.5" marker-end="url(#axisArr)"/>
+  <line x1="324" y1="442" x2="324" y2="298" stroke="#64748B" stroke-width="1.5" marker-end="url(#axisArr)"/>
+  <text x="508" y="450" font-family="monospace" font-size="11" fill="#475569">r</text>
+  <text x="330" y="308" font-family="monospace" font-size="11" fill="#475569">Loss</text>
+  <!-- r=0.8 and r=1.0 guides -->
+  <line x1="382" y1="310" x2="382" y2="432" stroke="#EF4444" stroke-dasharray="4 3"/>
+  <text x="382" y="448" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#DC2626">0.8</text>
+  <line x1="430" y1="310" x2="430" y2="432" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+  <text x="430" y="448" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#64748B">1.0</text>
+  <!-- Loss curve for A<0: Loss = +0.6*r, decreasing r lowers Loss, flat left of 0.8! -->
+  <polyline points="334,400 382,400 430,368 496,324" fill="none" stroke="#DC2626" stroke-width="3"/>
+  <circle cx="382" cy="400" r="4.5" fill="#DC2626"/>
+  <text x="454" y="376" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#DC2626" font-weight="600">↙压低 r 使 Loss 下降</text>
+  <text x="356" y="391" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#DC2626" font-weight="700">梯度=0!</text>
+
+  <text x="289" y="492" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#334155">
+    不是调学习率斜率：在 [0.8, 1.2] 内 100% 正常求导；一旦越界变成水平常数，
+  </text>
+  <text x="289" y="512" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#0F172A">
+    导数直接归零“拉闸断电”（好词单轮最多涨 20%，错词单轮最多砍 20%）
+  </text>
+
+  <!-- Panel 3 (Bottom Right): KL U-shaped Bowl Curve -->
+  <g filter="url(#pShadow)">
+    <rect x="570" y="198" width="522" height="338" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="831" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">
+    安全栓 ②：KL 散度“U 型碗”罚款（正负样本全天候开启）
+  </text>
+  <text x="831" y="246" text-anchor="middle" font-family="monospace" font-size="12" fill="#475569">
+    D_KL = (p_ref / p_new) - ln(p_ref / p_new) - 1 ≥ 0
+  </text>
+
+  <rect x="594" y="262" width="474" height="206" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <!-- Axes -->
+  <line x1="636" y1="428" x2="1040" y2="428" stroke="#64748B" stroke-width="1.5" marker-end="url(#axisArr)"/>
+  <line x1="636" y1="438" x2="636" y2="282" stroke="#64748B" stroke-width="1.5" marker-end="url(#axisArr)"/>
+  <text x="995" y="448" font-family="monospace" font-size="11" fill="#475569">p_new / p_ref</text>
+  <text x="644" y="294" font-family="monospace" font-size="11" fill="#475569">KL 罚款</text>
+
+  <!-- Center dashed line at p_new / p_ref = 1.0 -->
+  <line x1="816" y1="286" x2="816" y2="428" stroke="#6366F1" stroke-dasharray="4 3"/>
+  <text x="816" y="448" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#4338CA">1.0 (p_new == p_ref)</text>
+  <text x="706" y="448" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#64748B">0.3 (跌太狠)</text>
+  <text x="940" y="448" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#64748B">2.5 (涨太猛)</text>
+
+  <!-- Smooth U-Bowl Path -->
+  <path d="M 676 302 Q 736 426 816 428 Q 896 428 1006 318" fill="none" stroke="#4F46E5" stroke-width="3.2"/>
+  <circle cx="816" cy="428" r="5" fill="#4F46E5"/>
+
+  <text x="716" y="330" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">左壁：防误砍好词</text>
+  <text x="716" y="347" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475569">(A&lt;0 连坐时托底语法词)</text>
+
+  <text x="944" y="330" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">右壁：防走火入魔</text>
+  <text x="944" y="347" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475569">(防刷分吐乱码/忘掉通用能力)</text>
+
+  <text x="816" y="414" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#059669">碗底 = 0（零罚款）</text>
+
+  <text x="831" y="492" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#334155">
+    总损失：Loss = -策略得分 + 0.01 · D_KL（小系数不对等拔河：关键推理词
+  </text>
+  <text x="831" y="512" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#0F172A">
+    照样突破原模型大涨，而无关语法词乖乖留在碗底，保住语言泛化底子）
+  </text>
+</svg>

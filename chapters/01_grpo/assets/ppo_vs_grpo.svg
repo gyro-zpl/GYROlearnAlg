@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" width="100%" height="auto">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="590" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Section Title -->
+  <text x="560" y="36" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="700" fill="#0F172A">
+    为什么 GRPO 能取代传统 PPO 成为推理强化学习标配？
+  </text>
+
+  <!-- Left Panel: Traditional PPO -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="56" width="440" height="232" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <rect x="28" y="56" width="440" height="36" rx="12" fill="#64748B"/>
+  <rect x="28" y="80" width="440" height="12" fill="#64748B"/>
+  <text x="248" y="79" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">传统 PPO：必须额外训练一个庞大的“评委模型 (Critic)”</text>
+
+  <rect x="48" y="108" width="176" height="44" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="136" y="128" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">Actor 策略模型 (可训练)</text>
+  <text x="136" y="144" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#3B82F6">1 道题仅采样 1 条回答</text>
+
+  <rect x="256" y="108" width="192" height="44" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="352" y="128" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Reference 模型 (冻结)</text>
+  <text x="352" y="144" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#64748B">提供 KL 散度锚点</text>
+
+  <rect x="48" y="166" width="176" height="54" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="136" y="187" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">❌ Critic 价值模型 (可训练)</text>
+  <text x="136" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#DC2626">与主模型同尺寸！逐 token 估分</text>
+
+  <rect x="256" y="166" width="192" height="54" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="352" y="187" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#B45309">Reward 模型 / 沙箱</text>
+  <text x="352" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#D97706">给整条回答打分 R</text>
+
+  <text x="248" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#B91C1C" font-weight="600">
+    痛点：显存与算力开销几乎翻倍；长思维链下 Critic 极难估准中间步骤价值
+  </text>
+  <text x="248" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#64748B">
+    Advantage = R_t - V_critic(s_t)
+  </text>
+
+  <!-- Right Panel: GRPO -->
+  <g filter="url(#cardShadow)">
+    <rect x="492" y="56" width="600" height="232" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  </g>
+  <rect x="492" y="56" width="600" height="36" rx="12" fill="#059669"/>
+  <rect x="492" y="80" width="600" height="12" fill="#059669"/>
+  <text x="792" y="79" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">现代 GRPO：直接砍掉 Critic！同一道题连答 G=8 次，用组内平均分当及格线</text>
+
+  <!-- Step boxes inside GRPO -->
+  <rect x="512" y="110" width="142" height="96" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="583" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">1. 同题组采样</text>
+  <text x="583" y="155" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#047857">同一个 Prompt</text>
+  <text x="583" y="173" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#047857">temperature &gt; 0</text>
+  <text x="583" y="192" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#065F46">生成 G=8 条回答</text>
+
+  <line x1="658" y1="158" x2="682" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#arrDark)"/>
+
+  <rect x="688" y="110" width="166" height="96" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="771" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#92400E">2. 沙箱客观判分</text>
+  <text x="771" y="155" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#B45309">跑单测 / 验数学答案</text>
+  <text x="771" y="174" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#78350F">[1.1, 0.1, 0.1, 1.1,</text>
+  <text x="771" y="191" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#78350F"> 0.1, 0.1, 0.1, 0.1]</text>
+
+  <line x1="858" y1="158" x2="882" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#arrDark)"/>
+
+  <rect x="888" y="110" width="184" height="96" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="980" y="134" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#1E40AF">3. 组内标准化优势</text>
+  <text x="980" y="156" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1D4ED8">A_i = (R_i - μ) / σ</text>
+  <text x="980" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#059669" font-weight="700">2 条答对: A = +1.73 ↑</text>
+  <text x="980" y="194" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#DC2626" font-weight="700">6 条答错: A = -0.58 ↓</text>
+
+  <text x="792" y="238" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#065F46" font-weight="700">
+    ✅ 省去一半训练显存！且组内 ∑A_i = 0（总支持推力 +3.46 与总抵制压力 -3.46 天生 1:1 严格配平）
+  </text>
+  <text x="792" y="264" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">
+    注：若 8 次全错或 8 次全对，R_i 全部相等 → A_i 全为 0 → 梯度自动归零（绝不在缺乏正确示范时瞎抵制！）
+  </text>
+
+  <!-- Bottom Section: Credit Assignment & Common Prefix Cancellation -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="308" width="1064" height="256" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="560" y="338" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#0F172A">
+    核心解惑：整条回答共用一个标量 A（全员连坐），为什么不会把错题里的“正确语法词”误杀掉？
+  </text>
+
+  <!-- Trajectory 1 (Correct) -->
+  <text x="52" y="382" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#059669">答对轨迹 (2条)</text>
+  <text x="52" y="401" font-family="monospace" font-size="12" font-weight="700" fill="#059669">A = +1.73 (全员推高)</text>
+
+  <rect x="195" y="366" width="120" height="40" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="255" y="391" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E293B">&lt;think&gt;</text>
+
+  <rect x="328" y="366" width="175" height="40" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="415" y="391" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E293B">def solve(nums):</text>
+
+  <rect x="516" y="366" width="165" height="40" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="598" y="391" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E293B">if len(nums)</text>
+
+  <rect x="694" y="362" width="170" height="48" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+  <text x="779" y="384" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#15803D">&gt; 0:  (关键分叉)</text>
+  <text x="779" y="402" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700" fill="#16A34A">净梯度大幅推高 ↑↑</text>
+
+  <rect x="878" y="366" width="186" height="40" rx="6" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="971" y="391" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#15803D">✅ 单测全过 (R=1.1)</text>
+
+  <!-- Trajectory 2 (Wrong) -->
+  <text x="52" y="454" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#DC2626">答错轨迹 (6条)</text>
+  <text x="52" y="473" font-family="monospace" font-size="12" font-weight="700" fill="#DC2626">A = -0.58 (全员打压)</text>
+
+  <rect x="195" y="438" width="120" height="40" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="255" y="463" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E293B">&lt;think&gt;</text>
+
+  <rect x="328" y="438" width="175" height="40" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="415" y="463" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E293B">def solve(nums):</text>
+
+  <rect x="516" y="438" width="165" height="40" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="598" y="463" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E293B">if len(nums)</text>
+
+  <rect x="694" y="434" width="170" height="48" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <text x="779" y="456" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#B91C1C">&gt;= 0: (越界Bug)</text>
+  <text x="779" y="474" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700" fill="#DC2626">净梯度精准打压 ↓↓</text>
+
+  <rect x="878" y="438" width="186" height="40" rx="6" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="971" y="463" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">❌ 索引报错 (R=0.1)</text>
+
+  <!-- Summary Brackets at Bottom -->
+  <rect x="195" y="500" width="486" height="46" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="5 3"/>
+  <text x="438" y="520" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#334155">
+    公共前缀 / 正常语法词：正负轨迹都出现了！
+  </text>
+  <text x="438" y="538" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">
+    2 × (+1.73) + 6 × (-0.58) ≈ 0 → 正负梯度在 Batch 求和时自动抵消 + KL 托底保护
+  </text>
+
+  <rect x="694" y="500" width="370" height="46" rx="8" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="879" y="520" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">
+    真正留下净梯度的就是“分叉点 Token”！
+  </text>
+  <text x="879" y="538" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#1E40AF">
+    Softmax 跷跷板：从 `&gt;=` 挤出的概率份额刚好被 `&gt;` 吸走
+  </text>
+</svg>
