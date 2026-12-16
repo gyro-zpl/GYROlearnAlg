@@ -1,4 +1,6 @@
-# 第一章：现代大模型训练全景与 GRPO 强化学习精解
+# 03-03：现代大模型训练全景与 GRPO 强化学习精解
+
+[⬅️ 返回总目录](../../../README.md) · [📂 模块三：后训练与强化学习导读](../README.md) · [🗺️ 完整学习路线图](../../../ROADMAP.md)
 
 > **本章导读**
 > 1. 现代前沿大模型还是“无脑堆语料预训练 + 套个 LoRA 微调成 Instruct”吗？
@@ -6,7 +8,7 @@
 > 3. 一条回答链路的概率 `[p1, p2, ..., pn]` 怎么映射回 Transformer 的 `logits` 梯度？
 > 4. `r`、`R`、`A`、`p_old`、`p_ref`、`clip`、`KL 散度` 各自扮演什么角色？模型会不会为了少犯错而“无脑抵制”负样本？
 >
-> 💻 **配套可运行实验**：[01_grpo_quickstart.ipynb](./01_grpo_quickstart.ipynb)（纯 CPU 秒级跑通，含单步数值显微镜 + 迷你自回归语言模型 GRPO 实战）
+> 💻 **配套可运行实验**：[grpo_quickstart.ipynb](./grpo_quickstart.ipynb)（纯 CPU 秒级跑通，含单步数值显微镜 + 迷你自回归语言模型 GRPO 实战）
 
 ---
 
@@ -242,6 +244,6 @@ $$\text{Loss}_{\text{token}} = -\underbrace{\min\big(r \cdot A,\ \text{clip}(r, 
 
 ## 💻 下一步：亲手跑通代码！
 
-打开同目录下的 **[01_grpo_quickstart.ipynb](./01_grpo_quickstart.ipynb)**：
+打开同目录下的 **[grpo_quickstart.ipynb](./grpo_quickstart.ipynb)**：
 - **实验一（纯 NumPy 显微镜）**：把上面手算的每一个数字、全错零梯度、`clip` 断电开关和 `KL` U 型碗跑出真实张量结果；
 - **实验二（纯 CPU 5 秒实战）**：从零初始化一个迷你自回归序列模型，在**无任何人工标准答案监督**的情况下，仅靠沙箱判题器跑 120 步 GRPO，亲眼看着模型自动涌现 `<think>` 推理格式、准确率从 **~8% 飙升至 95%+**！
