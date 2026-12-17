@@ -1,4 +1,4 @@
-# 🚀 GYROlearnAlg — 从第一性原理手撕现代大模型算法
+# 🚀 modern-llm-cpu-codebook — 从第一性原理手撕现代大模型算法
 
 <p align="center">
   <img src="https://img.shields.io/badge/Curriculum-5%20Modules%20%C2%B7%2016%20Chapters-4F46E5?style=for-the-badge" alt="Curriculum" />
