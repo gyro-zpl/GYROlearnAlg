@@ -28,8 +28,8 @@
 ### 🧱 [模块一：现代底座架构篇](./curriculum/01_architecture/README.md)（`01_architecture`）
 | 编号 | 专题 | 核心直击内容 | 讲义 | 实验脚本 | 状态 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| `01-01` | **BPE 分词器与大词表设计** | Byte-level BPE、150K+ 词表趋势、数字切分对算术的影响 | *规划中* | *规划中* | ⏳ 待更新 |
-| `01-02` | **现代 Transformer Block** | 为什么全员转向 Pre-Norm `RMSNorm` + `SwiGLU` 门控网络 | *规划中* | *规划中* | ⏳ 待更新 |
+| **`01-01`** | **现代 Transformer 全景解剖** | 从输入到 Logits 逐层职责、残差主干、`Pre-RMSNorm`、因果掩码 Attention 与 `SwiGLU` 7大矩阵全联动 | [📖 阅读讲义](./curriculum/01_architecture/01_modern_transformer_anatomy/README.md) | [💻 Notebook](./curriculum/01_architecture/01_modern_transformer_anatomy/modern_transformer_quickstart.ipynb) | ✅ **已完成** |
+| `01-02` | **BPE 分词器与大词表设计** | Byte-level BPE 算法、150K+ 词表趋势、数字切分对算术的影响 | *规划中* | *规划中* | ⏳ 待更新 |
 | `01-03` | **RoPE 旋转位置编码与长上下文** | 复平面相对位置旋转、`NTK-Aware / YaRN` 从 4K 扩窗至 1M | *规划中* | *规划中* | ⏳ 待更新 |
 | `01-04` | **Attention 演进：MHA → GQA → MLA** | KV Cache 显存带宽瓶颈、组查询注意力、DeepSeek `MLA` 低秩压缩 | *规划中* | *规划中* | ⏳ 待更新 |
 | `01-05` | **MoE 混合专家架构** | 细粒度专家 + 共享专家、Top-K 路由与 `Aux-Loss-Free` 负载均衡 | *规划中* | *规划中* | ⏳ 待更新 |
@@ -74,6 +74,7 @@ GYROlearnAlg/
 ├── utils/                                     # 跨章节轻量辅助小工具（绘图/分词器等）
 └── curriculum/                                # 五大核心算法模块
     ├── 01_architecture/                       # 模块一：现代底座架构 (5 讲)
+    │   └── 01_modern_transformer_anatomy/     # ✅ 已完成：现代 Transformer 逐层解剖 + 手搓迷你 LLM
     ├── 02_pretrain_and_midtrain/              # 模块二：预训练与中期退火 (3 讲)
     ├── 03_post_training_rl/                   # 模块三：后训练与强化学习 (4 讲)
     │   └── 03_grpo_rlvr/                      # ✅ 已完成：GRPO 图文讲义 + 秒跑 Notebook + 矢量图

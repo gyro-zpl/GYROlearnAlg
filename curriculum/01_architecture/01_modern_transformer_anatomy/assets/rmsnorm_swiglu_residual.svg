@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="100%" height="auto">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="s3" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="470" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="36" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="700" fill="#0F172A">
+    后半层与稳压器放大镜：Pre-RMSNorm 残差流 + SwiGLU 门控知识库
+  </text>
+
+  <!-- Left Half: Pre-RMSNorm & Residual Highway -->
+  <g filter="url(#s3)">
+    <rect x="28" y="58" width="496" height="386" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="276" y="88" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#0F172A">1. 为什么现代模型全员改用 Pre-RMSNorm？</text>
+
+  <!-- Bad Post-LN -->
+  <rect x="48" y="108" width="212" height="148" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="154" y="130" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">❌ 2017 Post-LN (老式)</text>
+  <text x="154" y="156" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#991B1B">x = LayerNorm(x + Sub(x))</text>
+  <text x="62" y="184" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#7F1D1D">• LayerNorm 挡在残差主干道上！</text>
+  <text x="62" y="206" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#7F1D1D">• 叠到 40+ 层时反向传播每过一层</text>
+  <text x="70" y="224" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#7F1D1D">都被缩放一次，极易梯度爆炸/消失</text>
+
+  <!-- Good Pre-Norm -->
+  <rect x="276" y="108" width="228" height="148" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="390" y="130" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">✅ 2026 Pre-RMSNorm (标配)</text>
+  <text x="390" y="156" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#047857">x = x + Sub(RMSNorm(x))</text>
+  <text x="290" y="184" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#064E3B">• 主干 x = x + ... 没有任何阻拦！</text>
+  <text x="290" y="206" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#064E3B">• 第 80 层的 Loss 梯度沿 `+` 号</text>
+  <text x="298" y="224" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#064E3B">以恒等斜率 1 直达第 1 层！</text>
+
+  <!-- RMSNorm formula card -->
+  <rect x="48" y="274" width="456" height="150" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="276" y="298" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#5B21B6">RMSNorm (均方根归一化) 比 LayerNorm 省了什么？</text>
+  <text x="276" y="326" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#4C1D95">RMSNorm(x) = (x / √(mean(x²) + ε)) ⊙ γ</text>
+  <text x="66" y="356" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#334155">• 砍掉了“减均值 (x - μ)”和偏置 β：实验证明真正起稳压作用的是控制向量长度</text>
+  <text x="74" y="376" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#334155">（缩放不变性），省掉一次均值规约，GPU 显存读写更快 10%~15%！</text>
+  <text x="66" y="402" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6">• 物理作用：防止向量经过几十层累加后数值飙到几万把半精度 (BF16) 撑爆。</text>
+
+  <!-- Right Half: SwiGLU FFN -->
+  <g filter="url(#s3)">
+    <rect x="548" y="58" width="544" height="386" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="820" y="88" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#0F172A">2. 后半层 SwiGLU FFN：3 个大矩阵组成的“门控知识仓库”</text>
+  <text x="820" y="109" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#475569">
+    Attention 负责跟前文开会抄笔记；FFN 负责对每个词单独加工，占整层 ~67% 参数量！
+  </text>
+
+  <!-- Diagram of SwiGLU -->
+  <rect x="572" y="210" width="96" height="44" rx="7" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="620" y="230" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#334155">x_norm</text>
+  <text x="620" y="246" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#64748B">[B, T, D]</text>
+
+  <!-- Branch 1: Gate + SiLU -->
+  <path d="M 668 222 L 702 166" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a3)"/>
+  <rect x="706" y="138" width="128" height="52" rx="8" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.6"/>
+  <text x="770" y="160" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#C2410C">① gate_proj</text>
+  <text x="770" y="179" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#9A3412">+ SiLU 软阀门开关</text>
+
+  <!-- Branch 2: Up proj -->
+  <path d="M 668 242 L 702 288" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a3)"/>
+  <rect x="706" y="264" width="128" height="52" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.6"/>
+  <text x="770" y="286" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1D4ED8">② up_proj</text>
+  <text x="770" y="305" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#1E40AF">升维提取候选知识</text>
+
+  <!-- Element-wise Multiply -->
+  <circle cx="884" cy="230" r="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="884" y="236" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#B45309">⊙</text>
+  <path d="M 834 164 L 872 216" fill="none" stroke="#EA580C" stroke-width="1.8" marker-end="url(#a3)"/>
+  <path d="M 834 290 L 872 244" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#a3)"/>
+  <text x="884" y="264" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" font-weight="600" fill="#92400E">门控逐位相乘</text>
+
+  <!-- Down proj -->
+  <line x1="900" y1="230" x2="932" y2="230" stroke="#475569" stroke-width="1.8" marker-end="url(#a3)"/>
+  <rect x="936" y="202" width="132" height="56" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="1002" y="225" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#047857">③ down_proj</text>
+  <text x="1002" y="244" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#065F46">压回原维度 [B,T,D]</text>
+
+  <!-- Connection callout to LoRA & MoE! -->
+  <rect x="572" y="340" width="496" height="84" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="820" y="362" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#92400E">
+    🔗 把前面聊过的知识点一次性串起来！
+  </text>
+  <text x="588" y="384" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#78350F">
+    • 全线性层 LoRA 的 7 个矩阵 = Attention 的 4 个 (q,k,v,o) + 这里的 3 个 (gate,up,down)！
+  </text>
+  <text x="588" y="406" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#78350F">
+    • MoE 混合专家改的是哪？Attention 不动，专门把这个 SwiGLU 拆成 256 个专科小专家！
+  </text>
+</svg>

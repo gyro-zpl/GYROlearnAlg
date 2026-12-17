@@ -35,8 +35,8 @@ flowchart TD
 
 | 编号 | 专题目录 | 核心拆解痛点（灵魂拷问） | 配套微型 Notebook 实验设计 |
 | :---: | :--- | :--- | :--- |
-| **01-01** | `01_tokenizer_and_embedding` | Byte-level BPE 怎么切词？为什么现代词表从 32K 扩到了 150K+？数字怎么切才不毁算术能力？ | 50 行手写一个迷你 BPE 分词器，可视化中英文与代码 Token 压缩率对比 |
-| **01-02** | `02_modern_block_norm_ffn` | 为什么全员抛弃 Post-LN `LayerNorm` + `ReLU`，改用 **Pre-Norm `RMSNorm` + `SwiGLU`**？残差流梯度稳在哪？ | 对比深层 Pre-Norm vs Post-LN 初始梯度范数分布，手写 `RMSNorm` 与 `SwiGLU` |
+| **01-01** | `01_modern_transformer_anatomy` ✅ | **【已完成】** 为什么砍掉 Encoder？每一层到底是啥职责？残差连接、`Pre-RMSNorm`、因果下三角 Attention ($\sqrt{d_k}$) 与 `SwiGLU` 7 个矩阵怎么配合？ | [modern_transformer_quickstart.ipynb](./curriculum/01_architecture/01_modern_transformer_anatomy/modern_transformer_quickstart.ipynb)：80 行手搓现代迷你 Llama/Qwen，测 $\sqrt{d_k}$ 消融与注意力热力图 |
+| **01-02** | `02_tokenizer_and_bpe` | Byte-level BPE 怎么切词？为什么现代词表从 32K 扩到了 150K+？数字怎么切才不毁算术能力？ | 50 行手写一个迷你 BPE 分词器，可视化中英文与代码 Token 压缩率对比 |
 | **01-03** | `03_rope_and_long_context` | **旋转位置编码（RoPE）** 怎么用复数旋转表达“相对距离”？`NTK-Aware` / `YaRN` 怎么把 4K 窗口扩到 128K~1M？ | 复平面可视化 RoPE 注意力衰减曲线，实验直接外推崩溃 vs NTK 插值修复 |
 | **01-04** | `04_attention_mha_gqa_mla` | 为什么长文本推理慢在 **KV Cache 显存带宽** 而不是算力？从 `MHA` → `GQA` → **DeepSeek `MLA` 低秩联合压缩** 省在哪？ | 手写 MHA / GQA / MLA 张量前向并精确测算 KV Cache 压缩比与无损矩阵吸收 |
 | **01-05** | `05_moe_architecture` | **MoE 混合专家** 怎么做到“总参数 600B、每次只激活 37B”？如果所有 Token 都挤向同一个专家（路由坍塌）怎么办？ | 手搓细粒度专家 + 共享专家（Shared Expert）+ **Aux-Loss-Free 动态偏置负载均衡** |

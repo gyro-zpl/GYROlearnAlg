@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="100%" height="auto">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="s2" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="500" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="36" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="700" fill="#0F172A">
+    前半层放大镜：因果多头自注意力（Causal Multi-Head Self-Attention）在干嘛？
+  </text>
+  <text x="560" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" fill="#475569">
+    一句话本质：每个词发出寻人启事 Q，去匹配前文所有词的标签 K 算出关注度权重，再按权重把前文的干货 V 搬运融合到自己身上
+  </text>
+
+  <!-- Left Box: Q, K, V projections -->
+  <g filter="url(#s2)">
+    <rect x="26" y="80" width="342" height="392" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="197" y="108" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Step 1: 一分为三 + RoPE 位置旋转</text>
+
+  <rect x="82" y="124" width="230" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="197" y="146" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#334155">输入 x_norm [B, T, D]</text>
+
+  <!-- Q -->
+  <rect x="44" y="188" width="94" height="92" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="91" y="210" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#1D4ED8">Q = x·W_q</text>
+  <text x="91" y="230" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E40AF">寻人启事</text>
+  <text x="91" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#3B82F6">&quot;我在找谁？&quot;</text>
+  <text x="91" y="268" text-anchor="middle" font-family="monospace" font-size="10" fill="#1D4ED8">[B, H, T, d_k]</text>
+
+  <!-- K -->
+  <rect x="150" y="188" width="94" height="92" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="197" y="210" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#B45309">K = x·W_k</text>
+  <text x="197" y="230" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#92400E">身份标签</text>
+  <text x="197" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#D97706">&quot;我是干啥的&quot;</text>
+  <text x="197" y="268" text-anchor="middle" font-family="monospace" font-size="10" fill="#B45309">[B, H, T, d_k]</text>
+
+  <!-- V -->
+  <rect x="256" y="188" width="94" height="92" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="303" y="210" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#047857">V = x·W_v</text>
+  <text x="303" y="230" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#065F46">干货包裹</text>
+  <text x="303" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#059669">&quot;我的语义内容&quot;</text>
+  <text x="303" y="268" text-anchor="middle" font-family="monospace" font-size="10" fill="#047857">[B, H, T, d_k]</text>
+
+  <line x1="150" y1="158" x2="95" y2="185" stroke="#475569" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="197" y1="158" x2="197" y2="185" stroke="#475569" stroke-width="1.6" marker-end="url(#a2)"/>
+  <line x1="244" y1="158" x2="300" y2="185" stroke="#475569" stroke-width="1.6" marker-end="url(#a2)"/>
+
+  <!-- RoPE badge on Q and K only! -->
+  <rect x="44" y="298" width="200" height="44" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="144" y="317" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">🌀 对 Q 和 K 施加 RoPE 旋转</text>
+  <text x="144" y="334" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#4F46E5">按位置 t 旋转角度 t·θ (V 不转!)</text>
+
+  <rect x="44" y="362" width="306" height="92" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="197" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#334155">💡 为什么要切分成 H 个头 (Multi-Head)？</text>
+  <text x="58" y="406" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475569">把 D=4096 切成 H=32 个小头 (每个 d_k=128)：</text>
+  <text x="58" y="425" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475569">1号头专门找“代词指代谁”，2号头找“括号闭合”，</text>
+  <text x="58" y="443" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475569">3号头盯“相邻词语法”，并行开 32 场专题小会！</text>
+
+  <!-- Center Box: Scaled Dot-Product + Causal Mask -->
+  <g filter="url(#s2)">
+    <rect x="388" y="80" width="388" height="392" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="582" y="108" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Step 2: 打分缩放 + 因果下三角掩码 (防偷看未来)</text>
+
+  <rect x="412" y="124" width="340" height="44" rx="7" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="582" y="144" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1E40AF">Scores = (Q @ K^T) / √d_k   形状 [B, H, T, T]</text>
+  <text x="582" y="160" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#2563EB">除以 √d_k 防止点积过大把 Softmax 挤进非 0 即 1 的零梯度死区</text>
+
+  <!-- 4x4 Causal Attention Matrix Illustration -->
+  <text x="582" y="192" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#334155">因果掩码 (Causal Mask) 过完 Softmax 后的权重表：</text>
+
+  <!-- Column headers (Keys) -->
+  <text x="506" y="216" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#64748B">看&quot;今天&quot;</text>
+  <text x="572" y="216" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#64748B">看&quot;天气&quot;</text>
+  <text x="638" y="216" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#64748B">看&quot;真&quot;</text>
+  <text x="704" y="216" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#64748B">看&quot;好&quot;</text>
+
+  <!-- Row 1: 今天 -->
+  <text x="438" y="248" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">&quot;今天&quot;找:</text>
+  <rect x="476" y="226" width="60" height="34" rx="4" fill="#3B82F6"/>
+  <text x="506" y="248" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">1.00</text>
+  <rect x="542" y="226" width="60" height="34" rx="4" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="572" y="248" text-anchor="middle" font-family="monospace" font-size="11" fill="#DC2626">0 (遮蔽)</text>
+  <rect x="608" y="226" width="60" height="34" rx="4" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="638" y="248" text-anchor="middle" font-family="monospace" font-size="11" fill="#DC2626">0 (遮蔽)</text>
+  <rect x="674" y="226" width="60" height="34" rx="4" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="704" y="248" text-anchor="middle" font-family="monospace" font-size="11" fill="#DC2626">0 (遮蔽)</text>
+
+  <!-- Row 2: 天气 -->
+  <text x="438" y="288" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">&quot;天气&quot;找:</text>
+  <rect x="476" y="266" width="60" height="34" rx="4" fill="#93C5FD"/>
+  <text x="506" y="288" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1E3A8A">0.40</text>
+  <rect x="542" y="266" width="60" height="34" rx="4" fill="#60A5FA"/>
+  <text x="572" y="288" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">0.60</text>
+  <rect x="608" y="266" width="60" height="34" rx="4" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="638" y="288" text-anchor="middle" font-family="monospace" font-size="11" fill="#DC2626">0 (遮蔽)</text>
+  <rect x="674" y="266" width="60" height="34" rx="4" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="704" y="288" text-anchor="middle" font-family="monospace" font-size="11" fill="#DC2626">0 (遮蔽)</text>
+
+  <!-- Row 3: 真 -->
+  <text x="438" y="328" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">&quot;真&quot; 找:</text>
+  <rect x="476" y="306" width="60" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="506" y="328" text-anchor="middle" font-family="monospace" font-size="12" fill="#1E3A8A">0.15</text>
+  <rect x="542" y="306" width="60" height="34" rx="4" fill="#3B82F6"/>
+  <text x="572" y="328" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">0.65</text>
+  <rect x="608" y="306" width="60" height="34" rx="4" fill="#BFDBFE"/>
+  <text x="638" y="328" text-anchor="middle" font-family="monospace" font-size="12" fill="#1E3A8A">0.20</text>
+  <rect x="674" y="306" width="60" height="34" rx="4" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="704" y="328" text-anchor="middle" font-family="monospace" font-size="11" fill="#DC2626">0 (遮蔽)</text>
+
+  <!-- Row 4: 好 -->
+  <text x="438" y="368" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">&quot;好&quot; 找:</text>
+  <rect x="476" y="346" width="60" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="506" y="368" text-anchor="middle" font-family="monospace" font-size="12" fill="#1E3A8A">0.10</text>
+  <rect x="542" y="346" width="60" height="34" rx="4" fill="#60A5FA"/>
+  <text x="572" y="368" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">0.50</text>
+  <rect x="608" y="346" width="60" height="34" rx="4" fill="#93C5FD"/>
+  <text x="638" y="368" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1E3A8A">0.30</text>
+  <rect x="674" y="346" width="60" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="704" y="368" text-anchor="middle" font-family="monospace" font-size="12" fill="#1E3A8A">0.10</text>
+
+  <text x="582" y="412" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#B91C1C" font-weight="600">
+    右上角在 Softmax 前全部填 -∞ → e^(-∞) = 0！
+  </text>
+  <text x="582" y="434" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" fill="#334155">
+    这样整句话 T 个词在训练时能 1 次并行算完，又绝对偷看不到后面的答案！
+  </text>
+
+  <!-- Right Box: Weighted Sum V + Output Projection -->
+  <g filter="url(#s2)">
+    <rect x="796" y="80" width="298" height="392" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <text x="945" y="108" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Step 3: 搬运干货 + 多头汇总</text>
+
+  <rect x="818" y="136" width="254" height="78" rx="8" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <text x="945" y="160" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#065F46">Out_h = Weights @ V</text>
+  <text x="945" y="180" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#047857">比如 &quot;真&quot; 这个位置吸取了：</text>
+  <text x="945" y="198" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#065F46">15%·V(今天) + 65%·V(天气) + 20%·V(真)</text>
+
+  <line x1="945" y1="214" x2="945" y2="246" stroke="#475569" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="818" y="250" width="254" height="54" rx="8" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="945" y="273" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#334155">Concat 拼接全部 H 个头</text>
+  <text x="945" y="292" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">[B, H, T, d_k] → [B, T, D]</text>
+
+  <line x1="945" y1="304" x2="945" y2="336" stroke="#475569" stroke-width="2" marker-end="url(#a2)"/>
+
+  <rect x="818" y="340" width="254" height="62" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="945" y="364" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#1D4ED8">Attn_Out = Concat · W_o</text>
+  <text x="945" y="385" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#1E40AF">第 4 个矩阵 o_proj：融合各头会议纪要</text>
+
+  <text x="945" y="438" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#2563EB">
+    ──▶ 加回残差主干 x = x + Attn_Out
+  </text>
+</svg>
